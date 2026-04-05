@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NovBank</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --pink:#FF3CAC;--purple:#784BA0;--blue:#2B86C5;--cyan:#00D4FF;
+  --orange:#FF6B35;--green:#00E676;--yellow:#FFD600;--red:#FF1744;
+  --dark:#0D0D1A;--card:#151528;--card2:#1E1E38;--border:rgba(255,255,255,0.08);
+  --txt:#F0EEFF;--txt2:#9B97C0;--txt3:#5E5A80;
+  --grad1:linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5);
+  --grad2:linear-gradient(135deg,#FF6B35,#FFD600);
+  --grad3:linear-gradient(135deg,#00E676,#00D4FF);
+  --grad4:linear-gradient(135deg,#784BA0,#FF3CAC);
+  --grad5:linear-gradient(135deg,#2B86C5,#00D4FF);
+}
+
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--txt);min-height:100vh;overflow-x:hidden}
+
+/* animated background */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 600px 400px at 10% 20%,rgba(255,60,172,0.12) 0%,transparent 70%),
+    radial-gradient(ellipse 500px 500px at 90% 80%,rgba(43,134,197,0.12) 0%,transparent 70%),
+    radial-gradient(ellipse 400px 300px at 50% 50%,rgba(120,75,160,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:2rem 1.25rem 6rem}
+
+/* ── HEADER ── */
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.5rem}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.logo{width:50px;height:50px;border-radius:14px;background:var(--grad1);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(255,60,172,0.4)}
+.logo svg{width:26px;height:26px;fill:#fff}
+.brand{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.brand-sub{font-size:12px;color:var(--txt2);margin-top:1px}
+.hdr-badge{background:rgba(0,230,118,0.12);color:var(--green);border:1px solid rgba(0,230,118,0.25);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.hdr-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+
+/* ── STAT CARDS ── */
+.topstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:2rem}
+.tstat{border-radius:16px;padding:1.1rem 1.25rem;border:1px solid var(--border);position:relative;overflow:hidden}
+.tstat::before{content:'';position:absolute;inset:0;opacity:.08}
+.tstat.s1{background:rgba(255,60,172,0.1)}.tstat.s1::before{background:var(--grad4)}
+.tstat.s2{background:rgba(43,134,197,0.1)}.tstat.s2::before{background:var(--grad5)}
+.tstat.s3{background:rgba(0,230,118,0.1)}.tstat.s3::before{background:var(--grad3)}
+.tstat-lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.tstat.s1 .tstat-lbl{color:var(--pink)}.tstat.s2 .tstat-lbl{color:var(--cyan)}.tstat.s3 .tstat-lbl{color:var(--green)}
+.tstat-val{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--txt)}
+
+/* ── NAV TABS ── */
+.nav{display:flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:6px;margin-bottom:2rem;overflow-x:auto}
+.nb{padding:9px 18px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;background:none;border:none;border-radius:12px;cursor:pointer;color:var(--txt2);white-space:nowrap;transition:all .2s}
+.nb:hover{color:var(--txt);background:var(--card2)}
+.nb.on{color:#fff;background:var(--grad1);box-shadow:0 4px 16px rgba(255,60,172,0.35)}
+
+/* ── PANELS ── */
+.panel{display:none}.panel.on{display:block}
+
+/* ── GRID ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media(max-width:680px){.g2{grid-template-columns:1fr}.nb{padding:9px 12px;font-size:12px}}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:1.5rem;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;opacity:.04;pointer-events:none}
+.card.c1::before{background:var(--pink)}
+.card.c2::before{background:var(--cyan)}
+.card.c3::before{background:var(--orange)}
+.card.c4::before{background:var(--green)}
+.ct{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.ct-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ct-icon.pi{background:rgba(255,60,172,0.2);color:var(--pink)}
+.ct-icon.ci{background:rgba(0,212,255,0.2);color:var(--cyan)}
+.ct-icon.oi{background:rgba(255,107,53,0.2);color:var(--orange)}
+.ct-icon.gi{background:rgba(0,230,118,0.2);color:var(--green)}
+.ct-icon.yi{background:rgba(255,214,0,0.2);color:var(--yellow)}
+
+/* ── FORM ── */
+.f{margin-bottom:14px}
+.f label{display:block;font-size:12px;font-weight:600;color:var(--txt2);margin-bottom:6px;letter-spacing:.04em;text-transform:uppercase}
+.f input,.f select{
+  width:100%;padding:11px 14px;
+  background:var(--card2);
+  border:1.5px solid var(--border);
+  border-radius:12px;font-size:14px;font-family:'DM Sans',sans-serif;
+  color:var(--txt);outline:none;
+  transition:border-color .15s,box-shadow .15s,background .15s
+}
+.f input::placeholder{color:var(--txt3)}
+.f input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,60,172,0.18);background:#1a1a30}
+.f input.invalid{border-color:var(--red);background:rgba(255,23,68,0.08);animation:shake .35s ease}
+.f input.valid{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,230,118,.12)}
+.f .hint{font-size:11px;color:var(--txt3);margin-top:5px}
+.f .err-hint{font-size:12px;color:var(--red);margin-top:5px;font-weight:500;display:none}
+.f .err-hint.show{display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+/* ── BUTTONS ── */
+.btn{width:100%;padding:12px;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;border-radius:12px;cursor:pointer;border:none;margin-top:6px;transition:all .18s;letter-spacing:.02em}
+.btn:active{transform:scale(.97)}
+.btn-grad{background:var(--grad1);color:#fff;box-shadow:0 4px 18px rgba(255,60,172,0.35)}
+.btn-grad:hover{box-shadow:0 6px 24px rgba(255,60,172,0.5);transform:translateY(-1px)}
+.btn-orange{background:var(--grad2);color:#0D0D1A;box-shadow:0 4px 18px rgba(255,107,53,0.35)}
+.btn-orange:hover{box-shadow:0 6px 24px rgba(255,107,53,0.5);transform:translateY(-1px)}
+.btn-green{background:var(--grad3);color:#0D0D1A;box-shadow:0 4px 18px rgba(0,230,118,0.3)}
+.btn-green:hover{box-shadow:0 6px 24px rgba(0,230,118,0.45);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--txt);border:1.5px solid var(--border)}
+.btn-outline:hover{background:var(--card2)}
+
+/* ── ALERTS ── */
+.al{padding:12px 14px;border-radius:12px;font-size:13px;margin-bottom:1rem;display:none;font-weight:500;line-height:1.5;border-left:3px solid}
+.al.ok{background:rgba(0,230,118,0.1);color:#00E676;border-color:#00E676}
+.al.err{background:rgba(255,23,68,0.1);color:#FF6B8A;border-color:#FF1744;animation:errFlash .4s ease}
+.al.info{background:rgba(0,212,255,0.1);color:#00D4FF;border-color:#00D4FF}
+@keyframes errFlash{0%{background:rgba(255,23,68,0.25)}100%{background:rgba(255,23,68,0.1)}}
+
+/* ── ACCOUNT LIST ── */
+.alist{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto}
+.aitem{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  background:var(--card2);border-radius:14px;border:1px solid var(--border);
+  cursor:pointer;transition:all .18s
+}
+.aitem:hover{border-color:rgba(255,60,172,0.4);background:#1E1E38;transform:translateX(3px);box-shadow:0 0 0 1px rgba(255,60,172,0.15)}
+.av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.ai{flex:1;min-width:0}
+.an{font-size:14px;font-weight:600;color:var(--txt)}
+.anum{font-size:12px;color:var(--txt2);margin-top:1px}
+.abal{font-size:14px;font-weight:700;flex-shrink:0}
+.empty{text-align:center;color:var(--txt3);font-size:13px;padding:3rem 1rem}
+
+/* ── TX LIST ── */
+.txlist{display:flex;flex-direction:column;gap:7px;max-height:380px;overflow-y:auto}
+.txi{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--border)}
+.txdot{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.txdot.c{background:rgba(0,230,118,0.15);color:var(--green)}
+.txdot.d{background:rgba(255,23,68,0.15);color:var(--red)}
+.txinfo{flex:1;min-width:0}
+.txdesc{font-size:13px;font-weight:500;color:var(--txt)}
+.txmeta{font-size:11px;color:var(--txt3);margin-top:2px}
+.txamt{font-size:14px;font-weight:700;flex-shrink:0}
+.txamt.c{color:var(--green)}.txamt.d{color:#FF6B8A}
+
+/* ── BALANCE CARD ── */
+.balcard{border-radius:18px;padding:1.5rem;color:#fff;margin-top:1rem;position:relative;overflow:hidden}
+.balcard::after{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.07)}
+.balcard .lbl{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.balcard .amt{font-family:'Syne',sans-serif;font-size:34px;font-weight:800}
+.balcard .meta{font-size:12px;opacity:.65;margin-top:6px}
+
+/* ── STATS ROW ── */
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.st{border-radius:12px;padding:.9rem;text-align:center;border:1px solid var(--border)}
+.sv{font-family:'Syne',sans-serif;font-size:16px;font-weight:700}
+.sl{font-size:11px;color:var(--txt2);margin-top:3px}
+
+/* ── SEARCH ROW ── */
+.srow{display:flex;gap:8px;margin-bottom:1.1rem}
+.srow input{flex:1;padding:11px 14px;background:var(--card2);border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--txt);outline:none}
+.srow input:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,60,172,0.18)}
+.srow input::placeholder{color:var(--txt3)}
+.srow .btn{width:auto;padding:11px 20px;margin-top:0}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:opacity .22s}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid rgba(255,255,255,0.12);border-radius:24px;width:min(500px,92vw);max-height:88vh;overflow-y:auto;transform:translateY(20px) scale(.96);transition:transform .22s}
+.overlay.show .modal{transform:translateY(0) scale(1)}
+.mhdr{padding:1.4rem 1.5rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.mtitle{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.mclose{width:30px;height:30px;border-radius:8px;border:none;background:var(--card2);color:var(--txt2);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mclose:hover{background:rgba(255,60,172,0.2);color:var(--pink)}
+.mbody{padding:1.4rem 1.5rem}
+
+/* created popup badge */
+.created-card{border-radius:18px;padding:1.5rem;text-align:center;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.created-card::after{content:'🎉';position:absolute;right:16px;top:12px;font-size:24px;opacity:.5}
+.created-accnum{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:#fff;margin:6px 0}
+.created-name{font-size:14px;color:rgba(255,255,255,.8)}
+.created-bal{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.ir-lbl{font-size:13px;color:var(--txt2)}
+.ir-val{font-size:13px;font-weight:600;color:var(--txt)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(80px);padding:11px 22px;border-radius:24px;font-size:13px;font-weight:600;z-index:1200;transition:transform .25s,opacity .25s;opacity:0;white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.ok{background:rgba(0,230,118,0.95);color:#0D0D1A}
+.toast.err{background:rgba(255,23,68,0.95);color:#fff}
+
+/* ── ERROR MODAL ── */
+.errmodal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1100;opacity:0;pointer-events:none;transition:opacity .2s;background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.errmodal.show{opacity:1;pointer-events:all}
+.errbox{background:var(--card);border:2px solid var(--red);border-radius:20px;width:min(400px,88vw);padding:0;overflow:hidden;transform:scale(.9);transition:transform .22s}
+.errmodal.show .errbox{transform:scale(1)}
+.errbox-top{background:rgba(255,23,68,0.15);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,23,68,0.2)}
+.err-icon{width:40px;height:40px;border-radius:12px;background:rgba(255,23,68,0.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.errbox-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#FF6B8A}
+.errbox-body{padding:1.25rem 1.5rem}
+.errbox-msg{font-size:14px;color:var(--txt);line-height:1.6;margin-bottom:1rem}
+.errbox-tip{font-size:12px;color:var(--txt2);background:var(--card2);border-radius:10px;padding:10px 12px;border-left:3px solid var(--red)}
+
+/* scrollbar */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.12);border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- Header -->
+<div class="hdr">
+  <div class="logo-wrap">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7v2h20V7L12 2zM4 11v7H2v2h20v-2h-2v-7h-2v7h-4v-7h-2v7H8v-7H4z"/></svg>
+    </div>
+    <div>
+      <div class="brand">NovBank</div>
+      <div class="brand-sub">Multi-user banking system</div>
+    </div>
+  </div>
+  <div class="hdr-badge">Live</div>
+</div>
+
+<!-- Top Stats -->
+<div class="topstats">
+  <div class="tstat s1"><div class="tstat-lbl">Total accounts</div><div class="tstat-val" id="stat-total">3</div></div>
+  <div class="tstat s2"><div class="tstat-lbl">Total balance</div><div class="tstat-val" id="stat-bal">₹46,250</div></div>
+  <div class="tstat s3"><div class="tstat-lbl">Transactions</div><div class="tstat-val" id="stat-tx">7</div></div>
+</div>
+
+<!-- Nav -->
+<div class="nav">
+  <button class="nb on" onclick="tab('accounts',this)">🏦 Accounts</button>
+  <button class="nb" onclick="tab('deposit',this)">💚 Deposit</button>
+  <button class="nb" onclick="tab('withdraw',this)">🔴 Withdraw</button>
+  <button class="nb" onclick="tab('transfer',this)">🔀 Transfer</button>
+  <button class="nb" onclick="tab('balance',this)">💜 Balance</button>
+  <button class="nb" onclick="tab('history',this)">📋 History</button>
+</div>
+
+<!-- ── Accounts Panel ── -->
+<div id="p-accounts" class="panel on">
+  <div class="g2">
+    <div class="card c1">
+      <div class="ct"><span class="ct-icon pi">✦</span> Open New Account</div>
+      <div id="al-create" class="al"></div>
+      <div class="f">
+        <label>Full Name</label>
+        <input id="new-name" placeholder="e.g. Priya Sharma" oninput="validateName(this,'name-err')" autocomplete="off"/>
+        <div class="err-hint" id="name-err">⚠ Letters and spaces only — no numbers or symbols!</div>
+        <div class="hint">Only alphabet letters allowed (A–Z, spaces)</div>
+      </div>
+      <div class="f">
+        <label>Opening Deposit (₹)</label>
+        <input id="new-bal" type="number" min="0" step="1" placeholder="e.g. 5000"/>
+      </div>
+      <button class="btn btn-grad" onclick="createAccount()">✦ Create Account</button>
+    </div>
+    <div class="card c2">
+      <div class="ct"><span class="ct-icon ci">◈</span> All Accounts <span id="acc-cnt" style="font-size:12px;color:var(--txt2);font-weight:400;margin-left:4px"></span></div>
+      <div id="alist" class="alist"><div class="empty">No accounts yet.<br>Create one to get started.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Deposit Panel ── -->
+<div id="p-deposit" class="panel">
+  <div class="card c4" style="max-width:460px">
+    <div class="ct"><span class="ct-icon gi">↑</span> Deposit Funds</div>
+    <div id="al-dep" class="al"></div>
+    <div class="f"><label>Account Number</label><input id="dep-acc" placeholder="e.g. ACC001" autocomplete="off"/></div>
+    <div class="f"><label>Amount (₹)</label><input id="dep-amt" type="number" min="1" step="1" placeholder="e.g. 2000"/></div>
+    <div class="f"><label>Note (optional)</label><input id="dep-note" placeholder="Salary, gift, transfer…"/></div>
+    <button class="btn btn-green" onclick="deposit()">💚 Deposit Funds</button>
+  </div>
+</div>
+
+<!-- ── Withdraw Panel ── -->
+<div id="p-withdraw" class="panel">
+  <div class="card c3" style="max-width:460px">
+    <div class="ct"><span class="ct-icon oi">↓</span> Withdraw Funds</div>
+    <div id="al-wd" class="al"></div>
+    <div style="background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:#FFB347;">
+      ⚠ <strong>Whole numbers only!</strong> No decimal points — enter 500 not 500.50
+    </div>
+    <div class="f"><label>Account Number</label><input id="wd-acc" placeholder="e.g. ACC001" autocomplete="off"/></div>
+    <div class="f">
+      <label>Amount (₹) — integers only</label>
+      <input id="wd-amt" type="text" placeholder="e.g. 500 or 1000 (no decimals!)" oninput="validateInt(this,'wd-err')"/>
+      <div class="err-hint" id="wd-err">🚫 No decimal points! Use whole numbers only (e.g. 500, 1000, 2500)</div>
+    </div>
+    <div class="f"><label>Note (optional)</label><input id="wd-note" placeholder="ATM, rent, groceries…"/></div>
+    <button class="btn btn-orange" onclick="withdraw()">🔴 Withdraw Funds</button>
+  </div>
+</div>
+
+<!-- ── Transfer Panel ── -->
+<div id="p-transfer" class="panel">
+  <div class="card" style="max-width:520px;background:var(--card)">
+    <div class="ct"><span class="ct-icon yi">⇄</span> Transfer Money</div>
+    <div id="al-tr" class="al"></div>
+    <div class="g2" style="margin-bottom:0">
+      <div class="f"><label>From Account</label><input id="tr-from" placeholder="e.g. ACC001" autocomplete="off"/></div>
+      <div class="f"><label>To Account</label><input id="tr-to" placeholder="e.g. ACC002" autocomplete="off"/></div>
+    </div>
+    <div class="f">
+      <label>Amount (₹) — integers only</label>
+      <input id="tr-amt" type="text" placeholder="e.g. 1000 (no decimals)" oninput="validateInt(this,'tr-err')"/>
+      <div class="err-hint" id="tr-err">🚫 No decimal points! Use whole numbers only</div>
+    </div>
+    <div class="f"><label>Note (optional)</label><input id="tr-note" placeholder="Rent split, loan repay…"/></div>
+    <button class="btn btn-grad" onclick="transfer()">🔀 Transfer Funds</button>
+  </div>
+</div>
+
+<!-- ── Balance Panel ── -->
+<div id="p-balance" class="panel">
+  <div class="card" style="max-width:460px;background:var(--card)">
+    <div class="ct"><span class="ct-icon pi">◉</span> Check Balance</div>
+    <div id="al-bal" class="al"></div>
+    <div class="f"><label>Account Number</label><input id="bal-acc" placeholder="e.g. ACC001" autocomplete="off"/></div>
+    <button class="btn btn-grad" onclick="checkBal()">💜 Check Balance</button>
+    <div id="bal-res" style="display:none">
+      <div class="balcard" id="bal-card" style="background:var(--grad1);box-shadow:0 8px 30px rgba(255,60,172,0.3)">
+        <div class="lbl">Available Balance</div>
+        <div class="amt" id="bal-amt">₹0</div>
+        <div class="meta" id="bal-meta"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── History Panel ── -->
+<div id="p-history" class="panel">
+  <div class="card" style="background:var(--card)">
+    <div class="ct"><span class="ct-icon ci">≡</span> Transaction History</div>
+    <div id="al-hist" class="al"></div>
+    <div class="srow">
+      <input id="hist-acc" placeholder="Enter account number (e.g. ACC001)"/>
+      <button class="btn btn-grad" onclick="viewHist()">View</button>
+    </div>
+    <div id="hist-stats" class="statrow" style="display:none"></div>
+    <div id="hist-list" class="txlist"><div class="empty">Enter an account number to view transactions</div></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<!-- ── Account Created Modal ── -->
+<div id="ov-created" class="overlay" onclick="closeOv('created')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <span class="mtitle">✦ Account Created!</span>
+      <button class="mclose" onclick="closeOv('created')">✕</button>
+    </div>
+    <div class="mbody">
+      <div class="created-card" id="created-banner" style="background:var(--grad1)">
+        <div class="created-name" id="pop-name"></div>
+        <div class="created-accnum" id="pop-acc"></div>
+        <div class="created-bal" id="pop-bal"></div>
+      </div>
+      <div id="pop-details"></div>
+      <button class="btn btn-grad" style="margin-top:1rem" onclick="closeOv('created')">🎉 Got it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Account Detail Modal ── -->
+<div id="ov-detail" class="overlay" onclick="closeOv('detail')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="mhdr">
+      <span class="mtitle" id="det-title">Account Details</span>
+      <button class="mclose" onclick="closeOv('detail')">✕</button>
+    </div>
+    <div class="mbody" id="det-body"></div>
+  </div>
+</div>
+
+<!-- ── Error Modal ── -->
+<div id="errmodal" class="errmodal" onclick="closeErr()">
+  <div class="errbox" onclick="event.stopPropagation()">
+    <div class="errbox-top">
+      <div class="err-icon">🚫</div>
+      <div>
+        <div class="errbox-title" id="err-title">Error</div>
+      </div>
+    </div>
+    <div class="errbox-body">
+      <div class="errbox-msg" id="err-msg"></div>
+      <div class="errbox-tip" id="err-tip"></div>
+      <button class="btn btn-outline" style="margin-top:12px" onclick="closeErr()">OK, understood</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ── State ──
+const DB = {};
+let cnt = 1;
+const ALPHA = /^[a-zA-Z ]+$/;
+const INTONLY = /^\d+$/;
+
+const AVCOLORS = ['linear-gradient(135deg,#FF3CAC,#784BA0)','linear-gradient(135deg,#2B86C5,#00D4FF)','linear-gradient(135deg,#FF6B35,#FFD600)','linear-gradient(135deg,#00E676,#00D4FF)','linear-gradient(135deg,#784BA0,#FF3CAC)','linear-gradient(135deg,#FF1744,#FF6B35)'];
+
+function accColor(id){ const keys=Object.keys(DB); return AVCOLORS[keys.indexOf(id)%AVCOLORS.length]; }
+function accId(){ return 'ACC'+String(cnt++).padStart(3,'0'); }
+function fmt(n){ return '₹'+Number(n).toLocaleString('en-IN'); }
+function ts(){ return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}); }
+function initials(n){ return n.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+
+// ── Tab switch ──
+function tab(name,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+name).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ── Alerts ──
+function al(id,msg,type){ const e=document.getElementById(id); e.textContent=msg; e.className='al '+type; e.style.display='block'; setTimeout(()=>e.style.display='none',4500); }
+
+// ── Toast ──
+function toast(msg,type='ok'){ const t=document.getElementById('toast'); t.textContent=msg; t.className='toast '+type+' show'; setTimeout(()=>t.classList.remove('show'),2800); }
+
+// ── Error Modal ──
+function showErr(title,msg,tip=''){
+  document.getElementById('err-title').textContent=title;
+  document.getElementById('err-msg').textContent=msg;
+  const tipEl=document.getElementById('err-tip');
+  if(tip){ tipEl.textContent=tip; tipEl.style.display='block'; } else { tipEl.style.display='none'; }
+  document.getElementById('errmodal').classList.add('show');
+}
+function closeErr(){ document.getElementById('errmodal').classList.remove('show'); }
+
+// ── Overlay ──
+function openOv(id){ document.getElementById('ov-'+id).classList.add('show'); }
+function closeOv(id){ document.getElementById('ov-'+id).classList.remove('show'); }
+
+// ── Name validation (real-time) ──
+function validateName(el,errId){
+  const v=el.value;
+  const errEl=document.getElementById(errId);
+  if(v && !ALPHA.test(v)){
+    el.classList.add('invalid'); el.classList.remove('valid');
+    errEl.classList.add('show');
+  } else if(v && ALPHA.test(v)){
+    el.classList.remove('invalid'); el.classList.add('valid');
+    errEl.classList.remove('show');
+  } else {
+    el.classList.remove('invalid','valid');
+    errEl.classList.remove('show');
+  }
+}
+
+// ── Integer-only validation (real-time) ──
+function validateInt(el,errId){
+  const v=el.value.trim();
+  const errEl=document.getElementById(errId);
+  if(v.includes('.')){
+    el.classList.add('invalid'); el.classList.remove('valid');
+    errEl.classList.add('show');
+  } else if(v && INTONLY.test(v)){
+    el.classList.remove('invalid'); el.classList.add('valid');
+    errEl.classList.remove('show');
+  } else {
+    el.classList.remove('invalid','valid');
+    errEl.classList.remove('show');
+  }
+}
+
+// ── Stats update ──
+function updateStats(){
+  const keys=Object.keys(DB);
+  document.getElementById('stat-total').textContent=keys.length;
+  const totalBal=keys.reduce((s,k)=>s+DB[k].balance,0);
+  document.getElementById('stat-bal').textContent=fmt(totalBal);
+  const totalTx=keys.reduce((s,k)=>s+DB[k].history.length,0);
+  document.getElementById('stat-tx').textContent=totalTx;
+}
+
+// ── Render account list ──
+function renderList(){
+  const keys=Object.keys(DB);
+  document.getElementById('acc-cnt').textContent=keys.length?'('+keys.length+')':'';
+  const el=document.getElementById('alist');
+  if(!keys.length){ el.innerHTML='<div class="empty">No accounts yet.<br>Create one to get started.</div>'; updateStats(); return; }
+  el.innerHTML=keys.map(k=>{
+    const a=DB[k]; const col=accColor(k);
+    return `<div class="aitem" onclick="openDetail('${k}')">
+      <div class="av" style="background:${col}">${initials(a.name)}</div>
+      <div class="ai">
+        <div class="an">${a.name}</div>
+        <div class="anum">${a.accNum}</div>
+      </div>
+      <div class="abal" style="background:${col};-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${fmt(a.balance)}</div>
+    </div>`;
+  }).join('');
+  updateStats();
+}
+
+// ── Account detail popup ──
+function openDetail(accNum){
+  const a=DB[accNum]; if(!a) return;
+  const col=accColor(accNum);
+  document.getElementById('det-title').textContent=a.name+' — '+a.accNum;
+  const hist=[...a.history].reverse();
+  document.getElementById('det-body').innerHTML=`
+    <div style="background:${col};border-radius:16px;padding:1.25rem;color:#fff;margin-bottom:1.25rem;position:relative;overflow:hidden">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;opacity:.75;margin-bottom:4px">Current Balance</div>
+      <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800">${fmt(a.balance)}</div>
+      <div style="font-size:12px;opacity:.65;margin-top:4px">${a.accNum} · ${a.name}</div>
+    </div>
+    <div class="info-row"><span class="ir-lbl">Account number</span><span class="ir-val">${a.accNum}</span></div>
+    <div class="info-row"><span class="ir-lbl">Holder name</span><span class="ir-val">${a.name}</span></div>
+    <div class="info-row"><span class="ir-lbl">Balance</span><span class="ir-val">${fmt(a.balance)}</span></div>
+    <div class="info-row"><span class="ir-lbl">Total transactions</span><span class="ir-val">${a.history.length}</span></div>
+    <div style="margin:1.1rem 0 .6rem;font-size:11px;font-weight:600;color:var(--txt2);letter-spacing:.06em;text-transform:uppercase">Recent Transactions</div>
+    ${hist.length ? hist.slice(0,5).map(tx=>{
+      const isC=tx.type==='credit';
+      return `<div class="txi" style="margin-bottom:6px">
+        <div class="txdot ${isC?'c':'d'}">${isC?'↑':'↓'}</div>
+        <div class="txinfo"><div class="txdesc">${tx.desc}</div><div class="txmeta">${tx.time} · bal: ${fmt(tx.balance)}</div></div>
+        <div class="txamt ${isC?'c':'d'}">${isC?'+':'-'}${fmt(tx.amount)}</div>
+      </div>`;
+    }).join('') : '<div class="empty" style="padding:.8rem">No transactions yet</div>'}
+    <button class="btn btn-outline" style="margin-top:1rem" onclick="closeOv('detail')">Close</button>
+  `;
+  openOv('detail');
+}
+
+// ── OPERATIONS ──
+
+function createAccount(){
+  const name=document.getElementById('new-name').value.trim();
+  const balRaw=document.getElementById('new-bal').value;
+  const bal=parseFloat(balRaw)||0;
+  if(!name){ showErr('Name Required','Please enter the account holder name.','Only letters (A-Z) and spaces are allowed.'); return; }
+  if(!ALPHA.test(name)){ showErr('Invalid Name','Name contains numbers or special characters!','Only alphabetic letters (A–Z) and spaces allowed. No numbers, @, #, _ etc.'); document.getElementById('new-name').classList.add('invalid'); return; }
+  if(bal<0){ showErr('Invalid Amount','Opening deposit cannot be negative.','Enter 0 or a positive number.'); return; }
+  const id=accId();
+  DB[id]={accNum:id,name,balance:bal,history:[]};
+  if(bal>0) DB[id].history.push({type:'credit',desc:'Account opened',amount:bal,time:ts(),balance:bal});
+  document.getElementById('new-name').value=''; document.getElementById('new-bal').value='';
+  document.getElementById('new-name').classList.remove('invalid','valid');
+  renderList();
+  // Show popup
+  const gradIdx=Object.keys(DB).indexOf(id)%AVCOLORS.length;
+  document.getElementById('created-banner').style.background=AVCOLORS[gradIdx];
+  document.getElementById('pop-name').textContent=name;
+  document.getElementById('pop-acc').textContent=id;
+  document.getElementById('pop-bal').textContent='Opening balance: '+fmt(bal);
+  document.getElementById('pop-details').innerHTML=`
+    <div class="info-row"><span class="ir-lbl">Account number</span><span class="ir-val">${id}</span></div>
+    <div class="info-row"><span class="ir-lbl">Holder name</span><span class="ir-val">${name}</span></div>
+    <div class="info-row"><span class="ir-lbl">Opening balance</span><span class="ir-val">${fmt(bal)}</span></div>
+    <div class="info-row"><span class="ir-lbl">Status</span><span class="ir-val" style="color:var(--green)">✓ Active</span></div>
+  `;
+  openOv('created');
+}
+
+function getAcc(num){ return DB[(num||'').trim().toUpperCase()]||null; }
+
+function deposit(){
+  const num=document.getElementById('dep-acc').value;
+  const amt=parseFloat(document.getElementById('dep-amt').value);
+  const note=document.getElementById('dep-note').value.trim()||'Deposit';
+  if(!num.trim()){ showErr('Missing Account','Please enter an account number.'); return; }
+  const acc=getAcc(num);
+  if(!acc){ showErr('Account Not Found','No account found: '+num.trim().toUpperCase(),'Check the account number and try again.'); return; }
+  if(isNaN(amt)||amt<=0){ showErr('Invalid Amount','Enter a valid positive amount.'); return; }
+  acc.balance+=amt;
+  acc.history.push({type:'credit',desc:note,amount:amt,time:ts(),balance:acc.balance});
+  al('al-dep',`✓ ${fmt(amt)} deposited to ${acc.name}. New balance: ${fmt(acc.balance)}`,'ok');
+  document.getElementById('dep-amt').value=''; document.getElementById('dep-note').value='';
+  renderList(); toast('💚 Deposited '+fmt(amt)+' to '+acc.accNum,'ok');
+}
+
+function withdraw(){
+  const num=document.getElementById('wd-acc').value;
+  const rawAmt=document.getElementById('wd-amt').value.trim();
+  const note=document.getElementById('wd-note').value.trim()||'Withdrawal';
+  if(!num.trim()){ showErr('Missing Account','Please enter an account number.'); return; }
+  // Decimal check
+  if(rawAmt.includes('.')){
+    showErr(
+      '🚫 Decimal Not Allowed!',
+      'You entered "'+rawAmt+'" — decimal points are NOT allowed in withdrawals.',
+      'Enter a whole number only. Examples: 500, 1000, 2500\nNo: 500.50, 1000.25'
+    );
+    document.getElementById('wd-amt').classList.add('invalid');
+    return;
+  }
+  if(!INTONLY.test(rawAmt)||rawAmt===''){
+    showErr('Invalid Amount','Please enter a valid whole number.','Only digits allowed e.g. 500, 1000');
+    return;
+  }
+  const amt=parseInt(rawAmt,10);
+  const acc=getAcc(num);
+  if(!acc){ showErr('Account Not Found','No account found: '+num.trim().toUpperCase(),'Check the account number and try again.'); return; }
+  if(amt<=0){ showErr('Invalid Amount','Amount must be greater than zero.'); return; }
+  if(amt>acc.balance){
+    showErr('Insufficient Balance','Your balance is '+fmt(acc.balance)+' but you tried to withdraw '+fmt(amt)+'.','Reduce the amount or deposit more funds first.');
+    return;
+  }
+  acc.balance-=amt;
+  acc.history.push({type:'debit',desc:note,amount:amt,time:ts(),balance:acc.balance});
+  al('al-wd',`✓ ${fmt(amt)} withdrawn from ${acc.name}. Remaining: ${fmt(acc.balance)}`,'ok');
+  document.getElementById('wd-amt').value=''; document.getElementById('wd-note').value='';
+  document.getElementById('wd-amt').classList.remove('invalid','valid');
+  renderList(); toast('🔴 Withdrawn '+fmt(amt)+' from '+acc.accNum,'ok');
+}
+
+function transfer(){
+  const fromNum=document.getElementById('tr-from').value;
+  const toNum=document.getElementById('tr-to').value;
+  const rawAmt=document.getElementById('tr-amt').value.trim();
+  const note=document.getElementById('tr-note').value.trim();
+  if(!fromNum.trim()||!toNum.trim()){ showErr('Missing Accounts','Please enter both account numbers.'); return; }
+  if(fromNum.trim().toUpperCase()===toNum.trim().toUpperCase()){ showErr('Same Account','From and To accounts cannot be the same.'); return; }
+  if(rawAmt.includes('.')){
+    showErr('🚫 Decimal Not Allowed!','Transfer amount "'+rawAmt+'" contains a decimal point.','Use whole numbers only e.g. 500, 1000, 5000');
+    return;
+  }
+  if(!INTONLY.test(rawAmt)||rawAmt===''){
+    showErr('Invalid Amount','Enter a valid whole number.','Only digits e.g. 1000, 2500');
+    return;
+  }
+  const amt=parseInt(rawAmt,10);
+  const from=getAcc(fromNum),to=getAcc(toNum);
+  if(!from){ showErr('Account Not Found','From account not found: '+fromNum.trim().toUpperCase()); return; }
+  if(!to){ showErr('Account Not Found','To account not found: '+toNum.trim().toUpperCase()); return; }
+  if(amt<=0){ showErr('Invalid Amount','Amount must be greater than zero.'); return; }
+  if(amt>from.balance){
+    showErr('Insufficient Balance','Balance in '+from.accNum+' is '+fmt(from.balance)+' but you tried to transfer '+fmt(amt)+'.','Reduce the transfer amount.');
+    return;
+  }
+  const desc=note?(' · '+note):'';
+  from.balance-=amt;
+  from.history.push({type:'debit',desc:'Transfer to '+to.accNum+' ('+to.name+')'+desc,amount:amt,time:ts(),balance:from.balance});
+  to.balance+=amt;
+  to.history.push({type:'credit',desc:'Transfer from '+from.accNum+' ('+from.name+')'+desc,amount:amt,time:ts(),balance:to.balance});
+  al('al-tr',`✓ ${fmt(amt)} transferred: ${from.name} → ${to.name}`,'ok');
+  document.getElementById('tr-amt').value=''; document.getElementById('tr-note').value='';
+  document.getElementById('tr-amt').classList.remove('invalid','valid');
+  renderList(); toast('🔀 Transfer of '+fmt(amt)+' complete','ok');
+}
+
+function checkBal(){
+  const num=document.getElementById('bal-acc').value;
+  const res=document.getElementById('bal-res');
+  if(!num.trim()){ showErr('Missing Account','Enter an account number.'); res.style.display='none'; return; }
+  const acc=getAcc(num);
+  if(!acc){ showErr('Account Not Found','No account found: '+num.trim().toUpperCase()); res.style.display='none'; return; }
+  const col=accColor(acc.accNum);
+  document.getElementById('bal-card').style.background=col;
+  document.getElementById('bal-card').style.boxShadow='0 8px 30px rgba(120,75,160,0.3)';
+  document.getElementById('bal-amt').textContent=fmt(acc.balance);
+  document.getElementById('bal-meta').textContent=acc.name+' · '+acc.accNum;
+  res.style.display='block';
+}
+
+function viewHist(){
+  const num=document.getElementById('hist-acc').value;
+  const list=document.getElementById('hist-list');
+  const stats=document.getElementById('hist-stats');
+  if(!num.trim()){ showErr('Missing Account','Enter an account number.'); return; }
+  const acc=getAcc(num);
+  if(!acc){ showErr('Account Not Found','No account: '+num.trim().toUpperCase()); list.innerHTML='<div class="empty">No data</div>'; stats.style.display='none'; return; }
+  if(!acc.history.length){ list.innerHTML='<div class="empty">No transactions yet</div>'; stats.style.display='none'; return; }
+  const cr=acc.history.filter(t=>t.type==='credit'), db=acc.history.filter(t=>t.type==='debit');
+  const tIn=cr.reduce((s,t)=>s+t.amount,0), tOut=db.reduce((s,t)=>s+t.amount,0);
+  stats.style.display='grid';
+  stats.innerHTML=`
+    <div class="st" style="background:rgba(0,230,118,0.08);border-color:rgba(0,230,118,0.2)"><div class="sv" style="color:var(--green)">${fmt(tIn)}</div><div class="sl">Total In</div></div>
+    <div class="st" style="background:rgba(255,23,68,0.08);border-color:rgba(255,23,68,0.2)"><div class="sv" style="color:#FF6B8A">${fmt(tOut)}</div><div class="sl">Total Out</div></div>
+    <div class="st" style="background:rgba(0,212,255,0.08);border-color:rgba(0,212,255,0.2)"><div class="sv" style="color:var(--cyan)">${acc.history.length}</div><div class="sl">Total Txns</div></div>
+  `;
+  list.innerHTML=[...acc.history].reverse().map(t=>{
+    const isC=t.type==='credit';
+    return `<div class="txi">
+      <div class="txdot ${isC?'c':'d'}">${isC?'↑':'↓'}</div>
+      <div class="txinfo"><div class="txdesc">${t.desc}</div><div class="txmeta">${t.time} · balance after: ${fmt(t.balance)}</div></div>
+      <div class="txamt ${isC?'c':'d'}">${isC?'+':'-'}${fmt(t.amount)}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Pre-load sample accounts ──
+const seed=[
+  {name:'Priya Sharma',balance:15000,hist:[{type:'credit',desc:'Account opened',amount:10000,time:'09:00',balance:10000},{type:'credit',desc:'Salary',amount:5000,time:'10:30',balance:15000}]},
+  {name:'Arjun Mehta',balance:8500,hist:[{type:'credit',desc:'Account opened',amount:5000,time:'09:05',balance:5000},{type:'credit',desc:'Deposit',amount:5000,time:'11:00',balance:10000},{type:'debit',desc:'Withdrawal',amount:1500,time:'14:00',balance:8500}]},
+  {name:'Kavya Nair',balance:22750,hist:[{type:'credit',desc:'Account opened',amount:20000,time:'09:10',balance:20000},{type:'credit',desc:'Transfer from ACC001 (Priya Sharma)',amount:2750,time:'15:00',balance:22750}]}
+];
+seed.forEach(s=>{ const id=accId(); DB[id]={accNum:id,name:s.name,balance:s.balance,history:s.hist}; });
+renderList();
+
+// keyboard shortcuts
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ closeErr(); document.querySelectorAll('.overlay.show').forEach(o=>o.classList.remove('show')); }
+  if(e.key==='Enter'&&!document.querySelector('.overlay.show')&&!document.querySelector('.errmodal.show')){
+    const p=document.querySelector('.panel.on'); if(p){ const b=p.querySelector('.btn'); if(b) b.click(); }
+  }
+});
+</script>
+</body>
+</html>

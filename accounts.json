@@ -1,0 +1,38 @@
+{
+  "description": "NovBank sample accounts — pre-loaded in UI on startup",
+  "rules": {
+    "name": "Letters and spaces only (A-Z). No numbers or special characters.",
+    "withdrawal": "Whole integers only. No decimal points allowed.",
+    "balance": "Cannot go below 0. Insufficient funds throws error."
+  },
+  "accounts": [
+    {
+      "accNum": "ACC001",
+      "name": "Priya Sharma",
+      "balance": 15000,
+      "history": [
+        { "type": "credit", "desc": "Account opened", "amount": 10000, "time": "09:00", "balance": 10000 },
+        { "type": "credit", "desc": "Salary", "amount": 5000, "time": "10:30", "balance": 15000 }
+      ]
+    },
+    {
+      "accNum": "ACC002",
+      "name": "Arjun Mehta",
+      "balance": 8500,
+      "history": [
+        { "type": "credit", "desc": "Account opened", "amount": 5000, "time": "09:05", "balance": 5000 },
+        { "type": "credit", "desc": "Deposit", "amount": 5000, "time": "11:00", "balance": 10000 },
+        { "type": "debit",  "desc": "Withdrawal",   "amount": 1500, "time": "14:00", "balance": 8500 }
+      ]
+    },
+    {
+      "accNum": "ACC003",
+      "name": "Kavya Nair",
+      "balance": 22750,
+      "history": [
+        { "type": "credit", "desc": "Account opened",                               "amount": 20000, "time": "09:10", "balance": 20000 },
+        { "type": "credit", "desc": "Transfer from ACC001 (Priya Sharma)",           "amount": 2750,  "time": "15:00", "balance": 22750 }
+      ]
+    }
+  ]
+}
